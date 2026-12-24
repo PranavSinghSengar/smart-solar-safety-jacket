@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a17" />
+  <meta name="description" content="Smart Solar Safety Jacket companion dashboard — a student prototype for jacket controls, power monitoring and emergency readiness." />
+  <title>SummitOS — Smart Jacket Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="authView" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand"><span class="brand-mark">S</span><span>SUMMIT<span class="brand-light">OS</span></span></div>
+      <div class="art-copy">
+        <p class="eyebrow">SMART SOLAR SAFETY JACKET</p>
+        <h1>Adventure further.<br><em>Stay connected.</em></h1>
+        <p class="muted">A companion dashboard concept for warmth, solar-assisted power and emergency readiness in remote journeys.</p>
+        <div class="feature-pills"><span>01 / HEAT</span><span>02 / POWER</span><span>03 / SAFETY</span></div>
+      </div>
+      <div class="jacket-visual" aria-hidden="true">
+        <div class="sun-orbit"></div><div class="jacket-shape"><div class="jacket-neck"></div><div class="jacket-zip"></div><div class="solar-panel p1"></div><div class="solar-panel p2"></div><div class="heat-line h1"></div><div class="heat-line h2"></div></div>
+        <div class="visual-caption">FIELD SYSTEM / CONCEPT 01</div>
+      </div>
+      <div class="auth-foot">DESIGNED FOR THE UNPREDICTABLE.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">S</span><span>SUMMIT<span class="brand-light">OS</span></span></div>
+        <div class="auth-heading"><p class="eyebrow">YOUR PERSONAL CONTROL CENTER</p><h2>Welcome back.</h2><p class="muted">Sign in to manage your jacket experience.</p></div>
+        <form id="loginForm">
+          <label for="userName">Your name</label>
+          <input id="userName" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" required />
+          <label for="userEmail">Email address</label>
+          <input id="userEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <button class="btn btn-primary full" type="submit">Continue to dashboard <span>↗</span></button>
+        </form>
+        <div class="auth-divider"><span>DEVICE ACTIVATION</span></div>
+        <p class="small muted">New here? Sign in, then register your jacket using its model number.</p>
+        <div class="demo-note"><span class="dot"></span><span><b>Student prototype</b><br>Demo sign-in only. No password or personal account is created.</span></div>
+      </div>
+      <p class="auth-legal">By continuing, you enter a demonstration interface. Hardware functions are simulated.</p>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand side-brand"><span class="brand-mark">S</span><span>SUMMIT<span class="brand-light">OS</span></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="controls"><span class="nav-icon">⌁</span> Jacket controls</button>
+        <button class="nav-item" data-page="power"><span class="nav-icon">ϟ</span> Power & solar</button>
+        <button class="nav-item" data-page="safety"><span class="nav-icon">◇</span> Safety center</button>
+        <button class="nav-item" data-page="device"><span class="nav-icon">▣</span> My jacket</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><b>Need a hand?</b><p>Explore the project guide and prototype notes.</p><button id="guideBtn" class="text-btn">View project guide ↗</button></div>
+        <button id="logoutBtn" class="logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><div class="crumb">SUMMITOS <span>/</span> <b id="crumbPage">OVERVIEW</b></div><div class="mobile-title" id="mobileTitle">Overview</div></div>
+        <div class="top-actions"><span class="prototype-tag"><i></i> PROTOTYPE MODE</span><div class="user-chip"><span class="avatar" id="avatar">A</span><span id="headerUser">Explorer</span></div></div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-overview">
+          <div class="welcome-row"><div><p class="eyebrow">YOUR FIELD DASHBOARD / 01</p><h1>Good day, <span id="welcomeName">Explorer</span>.</h1><p class="muted">Your jacket status at a glance. Stay prepared for the journey ahead.</p></div><div class="date-chip" id="todayDate"></div></div>
+          <div class="status-banner"><div class="status-symbol">✳</div><div><b id="connectionTitle">Jacket not connected</b><p id="connectionText">Activate your jacket and pair the device to view live controls.</p></div><button class="btn btn-dark" id="connectBtn">Connect jacket <span>↗</span></button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>BATTERY LEVEL</span><span class="stat-icon">ϟ</span></div><div class="stat-value"><strong id="batteryStat">--</strong><small>%</small></div><div class="meter"><span id="batteryMeter"></span></div><p class="stat-foot" id="batteryFoot">Activate a jacket to begin</p></article>
+            <article class="stat-card"><div class="stat-top"><span>HEATING STATUS</span><span class="stat-icon">♨</span></div><div class="stat-value"><strong id="heatStat">OFF</strong></div><div class="status-line"><i id="heatDot"></i><span id="heatFoot">Heating system idle</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>SOLAR INPUT</span><span class="stat-icon">☼</span></div><div class="stat-value"><strong id="solarStat">0.0</strong><small>W</small></div><div class="status-line"><i class="green-dot"></i><span>Illustrative solar reading</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>SAFETY SYSTEM</span><span class="stat-icon">◇</span></div><div class="stat-value"><strong id="safetyStat">STANDBY</strong></div><div class="status-line"><i class="green-dot"></i><span>Manual SOS available in demo</span></div></article>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Jacket essentials</h2></div><span class="muted small">Choose a control to get started</span></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-goto="controls"><span class="quick-icon heat-icon">♨</span><span><b>Heating control</b><small>Choose your comfort level</small></span><span class="arrow">↗</span></button>
+            <button class="quick-card" data-goto="power"><span class="quick-icon solar-icon">☼</span><span><b>Solar & battery</b><small>Review power information</small></span><span class="arrow">↗</span></button>
+            <button class="quick-card" data-goto="safety"><span class="quick-icon safety-icon">◇</span><span><b>Safety center</b><small>Emergency readiness tools</small></span><span class="arrow">↗</span></button>
+          </div>
+          <div class="bottom-grid">
+            <article class="panel journey-panel"><div class="panel-head"><div><p class="eyebrow">BUILT FOR THE OUTDOORS</p><h3>One jacket. More confidence.</h3></div><span class="panel-mark">SSJ / 01</span></div><p class="muted">The Smart Solar Safety Jacket concept combines warmth, solar-assisted charging and emergency communication for riders, trekkers and solo travellers in remote, cold regions.</p><div class="journey-tags"><span>HIMALAYAN ROUTES</span><span>ALL-WEATHER CONCEPT</span><span>WEARABLE TECH</span></div></article>
+            <article class="panel device-mini"><p class="eyebrow">MY DEVICE</p><div class="device-mini-row"><div class="mini-jacket">S</div><div><b id="miniModel">No jacket activated</b><p id="miniSerial" class="muted small">Register a model number</p></div></div><button class="text-btn" data-goto="device">Manage device ↗</button></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-controls">
+          <div class="page-intro"><p class="eyebrow">THERMAL COMFORT / 02</p><h1>Jacket controls</h1><p class="muted">Adjust the heating experience using the digital control concept.</p></div>
+          <div class="control-layout">
+            <article class="panel heat-panel"><div class="panel-head"><div><p class="eyebrow">CARBON-FIBRE HEATING</p><h2>Find your comfort zone.</h2></div><span class="live-pill"><i></i> LOCAL DEMO</span></div>
+              <div class="temperature-display"><div class="temp-ring"><div><span id="tempValue">OFF</span><small id="tempUnit">SYSTEM</small></div></div><div><p class="muted small">SELECTED HEATING LEVEL</p><h2 id="heatLevelLabel">Heating off</h2><p class="muted small">Three preset levels from the project specification.</p></div></div>
+              <div class="level-options"><button class="level-btn" data-level="35"><span>LEVEL 01</span><b>35°</b><small>Low warmth</small></button><button class="level-btn" data-level="45"><span>LEVEL 02</span><b>45°</b><small>Medium warmth</small></button><button class="level-btn" data-level="55"><span>LEVEL 03</span><b>55°</b><small>High warmth</small></button></div>
+              <div class="control-actions"><button id="heatOffBtn" class="btn btn-outline">Turn heating off</button><span class="muted small">Demo controls do not operate physical heating pads.</span></div>
+            </article>
+            <article class="panel zones-panel"><p class="eyebrow">HEATING ZONES</p><h3>Designed for core warmth</h3><div class="zone-figure"><div class="zone-jacket"><span class="zone z-chest">CHEST</span><span class="zone z-back">BACK</span><span class="zone z-collar">COLLAR</span></div></div><div class="zone-legend"><span><i></i> Heating pad locations from PPT</span></div><div class="info-note">The concept places carbon-fibre heating pads on the chest, back and collar.</div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-power">
+          <div class="page-intro"><p class="eyebrow">ENERGY MANAGEMENT / 03</p><h1>Power & solar</h1><p class="muted">A concept view of battery status and solar-assisted charging.</p></div>
+          <div class="power-grid"><article class="panel battery-panel"><p class="eyebrow">BATTERY OVERVIEW</p><div class="battery-big"><div class="battery-graphic"><div id="batteryFill"></div></div><div><strong id="powerBattery">--%</strong><p class="muted">Illustrative battery estimate</p></div></div><div class="meter large"><span id="powerMeter"></span></div><div class="power-meta"><span>Power source</span><b>USB power bank / secondary battery</b></div><div class="power-meta"><span>Charging method</span><b>Solar-assisted trickle charge</b></div><div class="power-meta"><span>Battery pocket</span><b>Insulated design concept</b></div><button id="simulateCharge" class="btn btn-primary full">Simulate solar top-up <span>ϟ</span></button></article>
+            <article class="panel solar-panel-card"><div class="panel-head"><div><p class="eyebrow">FLEXIBLE SOLAR PANELS</p><h3>Sunlight to stored energy.</h3></div><span class="sun-icon">☼</span></div><div class="solar-illustration"><div class="sun-disc"></div><div class="solar-rays"></div><div class="panel-board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="muted">Flexible panels are proposed for the shoulders, upper back and chest. In daylight, they are intended to trickle-charge the power bank.</p><div class="solar-reading"><span>DEMO SOLAR INPUT</span><b id="solarPowerReading">0.0 W</b></div></article></div>
+          <div class="info-note wide-note"><b>Power flow:</b> Solar panels → Battery / power bank → Heating + electronics → App monitoring. Actual charging rate depends on panel output, sunlight, battery and controller hardware.</div>
+        </section>
+
+        <section class="page" id="page-safety">
+          <div class="page-intro"><p class="eyebrow">EMERGENCY READINESS / 04</p><h1>Safety center</h1><p class="muted">Review the safety concept and test the interface using demo-only actions.</p></div>
+          <div class="safety-alert"><div class="safety-shield">◇</div><div><b>Emergency system is in demonstration mode</b><p>No rescue service or emergency contact will be notified from this website.</p></div><span class="demo-label">SIMULATED</span></div>
+          <div class="safety-grid"><article class="panel sos-panel"><p class="eyebrow">MANUAL EMERGENCY CONTROL</p><h2>Need assistance?</h2><p class="muted">The jacket concept includes a manual SOS button as a backup to automatic fall detection.</p><button id="sosBtn" class="sos-button"><span>◇</span> DEMO SOS</button><p class="small muted center">Press to preview the confirmation flow. This will not send an alert.</p></article>
+            <article class="panel sensor-panel"><p class="eyebrow">MOTION & FALL SENSOR</p><h3>Crash detection concept</h3><div class="sensor-visual"><div class="sensor-ring">⌁</div><span class="sensor-line"></span></div><div class="sensor-status"><i></i><span id="sensorStatus">Sensor simulation: standby</span></div><button id="sensorBtn" class="btn btn-outline full">Run demo sensor check</button><p class="small muted">A real crash-detection system requires calibrated sensors, testing and false-alarm handling.</p></article>
+          </div>
+          <div class="panel location-panel"><div><p class="eyebrow">LOCATION SERVICES</p><h3>GPS location preview</h3><p class="muted">GPS can calculate coordinates, but it cannot transmit an SOS without a network or satellite communication link.</p><div id="locationResult" class="location-result">Location has not been requested.</div></div><button id="locationBtn" class="btn btn-dark">Request browser location ↗</button></div>
+          <div class="info-note wide-note"><b>Project safety note:</b> The PPT proposes GPS plus a satellite communicator for remote routes. This web prototype only previews the user interface; it does not provide satellite connectivity, live tracking or rescue dispatch.</div>
+        </section>
+
+        <section class="page" id="page-device">
+          <div class="page-intro"><p class="eyebrow">DEVICE MANAGEMENT / 05</p><h1>My jacket</h1><p class="muted">Register the model number printed on your Smart Solar Safety Jacket.</p></div>
+          <div class="device-layout"><article class="panel activation-panel"><div class="device-icon-large">S</div><p class="eyebrow">DEVICE REGISTRATION</p><h2 id="activationTitle">Activate your jacket.</h2><p class="muted">Enter the jacket model number to link this demo profile to a device.</p><form id="activationForm"><label for="modelNumber">Jacket model number</label><input id="modelNumber" placeholder="e.g. SSJ-2026-001" autocomplete="off" required/><button class="btn btn-primary full" type="submit">Activate jacket <span>↗</span></button></form><p class="small muted">Demo: use a model number beginning with <b>SSJ-</b>, such as SSJ-2026-001. This is a prototype rule, not a manufacturer serial validation.</p></article>
+            <article class="panel device-details"><p class="eyebrow">DEVICE INFORMATION</p><h3>Registration details</h3><div class="detail-row"><span>Device name</span><b>Smart Solar Safety Jacket</b></div><div class="detail-row"><span>Model number</span><b id="detailModel">Not registered</b></div><div class="detail-row"><span>Connection</span><b id="detailConnection">Not paired</b></div><div class="detail-row"><span>Product concept</span><b>SSJ / Team Project</b></div><div class="detail-row"><span>App version</span><b>0.1.0 — Prototype</b></div><div class="device-actions"><button id="pairBtn" class="btn btn-dark" disabled>Pair device</button><button id="removeDevice" class="btn btn-outline" disabled>Remove device</button></div><div class="info-note">Bluetooth pairing is represented as a simulated state. A real connection needs a compatible Bluetooth Low Energy module and a device communication protocol.</div></article></div>
+        </section>
+        <footer class="app-footer"><span>SUMMITOS © 2026 · SMART SOLAR SAFETY JACKET</span><span>STUDENT PROJECT / INTERACTIVE PROTOTYPE</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <div id="sosModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle"><div class="modal-card"><div class="modal-icon">◇</div><p class="eyebrow">DEMO EMERGENCY FLOW</p><h2 id="sosModalTitle">Preview SOS alert?</h2><p class="muted">This is a safe interface simulation. It will not contact anyone, share your location or dispatch help.</p><div class="modal-actions"><button id="cancelSos" class="btn btn-outline">Cancel</button><button id="confirmSos" class="btn btn-danger">Preview alert</button></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
